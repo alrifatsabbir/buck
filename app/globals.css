@@ -422,6 +422,12 @@ textarea:focus-visible {
   transition: color 0.2s ease;
 }
 
+/* ─── Horizon left border pulse on hover ─────────────────────────────────── */
+
+[style*="border-left"] {
+  transition: border-left-color 0.2s ease;
+}
+
 /* ─── App UI (non-landing) ───────────────────────────────────────────────── */
 
 .install-toast {
