@@ -1,33 +1,36 @@
 @import "tailwindcss";
 
+/* ─── Tokens ─────────────────────────────────────────────────────────────── */
+
 :root {
   color-scheme: dark;
 
-  --page: #0d0c0a;
-  --surface: #131210;
-  --surface-raised: #1a1815;
-  --surface-subtle: #0f0e0c;
+  --page:           #0b0a08;
+  --surface:        #111009;
+  --surface-raised: #181612;
+  --surface-subtle: #0e0d0b;
 
-  --ink: #f0e8d8;
-  --ink-soft: #bfb2a0;
-  --muted: #6e6459;
+  --ink:      #ede5d4;
+  --ink-soft: #b8aa96;
+  --muted:    #635a4f;
 
-  --line: #252219;
-  --line-strong: #35312a;
+  --line:        #1e1c16;
+  --line-strong: #2e2b22;
 
-  --accent: #e35d2b;
-  --accent-hi: #f07845;
+  --accent:     #e35d2b;
+  --accent-hi:  #f07845;
   --accent-dim: #b8441d;
-  --accent-wash: #251408;
-  --accent-wash2: #321a0a;
+  --accent-wash: #1e0e05;
 
-  --gold: #d4a84b;
-  --danger: #e25a4a;
-  --danger-wash: #221009;
+  --gold:        #d4a84b;
+  --danger:      #e25a4a;
+  --danger-wash: #1e0a08;
 
   --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-out: cubic-bezier(0.0, 0.0, 0.2, 1);
-  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.5), 0 1px 2px rgb(0 0 0 / 0.4);
+  --ease-out:    cubic-bezier(0.0,  0.0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4,  0.0, 0.2, 1);
+
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.5);
   --shadow-md: 0 4px 16px rgb(0 0 0 / 0.6);
   --shadow-lg: 0 20px 60px rgb(0 0 0 / 0.7);
 
@@ -38,99 +41,136 @@
   :root {
     color-scheme: light;
 
-    --page: #f0ebe0;
-    --surface: #f8f4ec;
+    --page:           #efeade;
+    --surface:        #f7f2e8;
     --surface-raised: #ffffff;
-    --surface-subtle: #e8e1d0;
+    --surface-subtle: #e6dfd0;
 
-    --ink: #18140e;
-    --ink-soft: #3e3628;
-    --muted: #72665a;
+    --ink:      #16120b;
+    --ink-soft: #3a3024;
+    --muted:    #6e6050;
 
-    --line: #d8cebc;
-    --line-strong: #c4b8a4;
+    --line:        #d4c8b4;
+    --line-strong: #bdb09c;
 
-    --accent: #c2410c;
-    --accent-hi: #9a3412;
+    --accent:     #c2410c;
+    --accent-hi:  #9a3412;
     --accent-dim: #7c2d12;
     --accent-wash: #fde8dc;
-    --accent-wash2: #fbd5c0;
 
-    --gold: #a16207;
-    --danger: #b42318;
+    --gold:        #a16207;
+    --danger:      #b42318;
     --danger-wash: #fde8e6;
 
-    --shadow-sm: 0 1px 3px rgb(24 20 14 / 0.1);
-    --shadow-md: 0 4px 16px rgb(24 20 14 / 0.12);
-    --shadow-lg: 0 20px 60px rgb(24 20 14 / 0.14);
+    --shadow-sm: 0 1px 3px rgb(22 18 11 / 0.08);
+    --shadow-md: 0 4px 16px rgb(22 18 11 / 0.1);
+    --shadow-lg: 0 20px 60px rgb(22 18 11 / 0.12);
   }
 }
 
 @theme inline {
-  --color-page: var(--page);
-  --color-surface: var(--surface);
+  --color-page:           var(--page);
+  --color-surface:        var(--surface);
   --color-surface-raised: var(--surface-raised);
   --color-surface-subtle: var(--surface-subtle);
-  --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-line-strong: var(--line-strong);
-  --color-accent: var(--accent);
-  --color-accent-hi: var(--accent-hi);
-  --color-accent-dim: var(--accent-dim);
-  --color-accent-wash: var(--accent-wash);
-  --color-accent-wash2: var(--accent-wash2);
-  --color-gold: var(--gold);
-  --color-danger: var(--danger);
-  --color-danger-wash: var(--danger-wash);
+  --color-ink:            var(--ink);
+  --color-ink-soft:       var(--ink-soft);
+  --color-muted:          var(--muted);
+  --color-line:           var(--line);
+  --color-line-strong:    var(--line-strong);
+  --color-accent:         var(--accent);
+  --color-accent-hi:      var(--accent-hi);
+  --color-accent-dim:     var(--accent-dim);
+  --color-accent-wash:    var(--accent-wash);
+  --color-gold:           var(--gold);
+  --color-danger:         var(--danger);
+  --color-danger-wash:    var(--danger-wash);
 
   --font-sans: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-plex), ui-monospace, monospace;
-
-  --animate-rise-in: rise-in 0.5s var(--ease-spring) both;
-  --animate-slide-up: slide-up 0.35s var(--ease-spring) both;
-  --animate-fade-in: fade-in 0.2s ease both;
-  --animate-skeleton-pulse: skeleton-pulse 1.6s ease-in-out infinite alternate;
-  --animate-cell-flash: cell-flash 0.6s var(--ease-spring) both;
 }
+
+/* ─── Keyframes ──────────────────────────────────────────────────────────── */
 
 @keyframes rise-in {
-  from { transform: translateY(18px); opacity: 0; }
-  to   { transform: translateY(0);    opacity: 1; }
-}
-@keyframes slide-up {
-  from { transform: translateY(24px); opacity: 0; }
-  to   { transform: translateY(0);    opacity: 1; }
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 @keyframes fade-in {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes cell-flash {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes ticker-up {
+  from { opacity: 0; transform: translateY(100%); }
+  to   { opacity: 1; transform: translateY(0); }
+}
 @keyframes skeleton-pulse {
   from { opacity: 0.4; }
   to   { opacity: 0.9; }
 }
-@keyframes cell-flash {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
+
+/* text-swap: cycles through words in hero */
+@keyframes swap-out {
+  0%   { opacity: 1; transform: translateY(0); }
+  40%  { opacity: 0; transform: translateY(-16px); }
+  100% { opacity: 0; transform: translateY(-16px); }
 }
-@keyframes line-draw {
-  from { width: 0; }
-  to   { width: 100%; }
+@keyframes swap-in {
+  0%   { opacity: 0; transform: translateY(16px); }
+  60%  { opacity: 1; transform: translateY(0); }
+  100% { opacity: 1; transform: translateY(0); }
 }
-@keyframes ticker-up {
-  from { transform: translateY(100%); opacity: 0; }
-  to   { transform: translateY(0);    opacity: 1; }
+
+/* grid line draw: left-to-right reveal */
+@keyframes line-draw-h {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
 }
-@keyframes shimmer {
-  from { background-position: -200% center; }
-  to   { background-position: 200% center; }
+@keyframes line-draw-v {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+/* count-up for big numbers */
+@keyframes count-pop {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* underline slide */
+@keyframes underline-in {
+  from { transform: scaleX(0); transform-origin: left; }
+  to   { transform: scaleX(1); transform-origin: left; }
 }
 
 /* ─── Reset ──────────────────────────────────────────────────────────────── */
 
 *, *::before, *::after { box-sizing: border-box; }
+
+/* ── Hide all scrollbars, everywhere ── */
+html,
+body,
+* {
+  scrollbar-width: none;        /* Firefox */
+  -ms-overflow-style: none;    /* IE 11 */
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar { display: none; }  /* Chrome / Safari / Edge */
+
+/* Re-enable scrollbar only where explicitly needed (.scrollable) */
+.scrollable { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.scrollable::-webkit-scrollbar { display: block; width: 4px; }
+.scrollable::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 0; }
+.scrollable::-webkit-scrollbar-track { background: transparent; }
 
 html {
   scroll-behavior: smooth;
@@ -147,7 +187,10 @@ body {
   font-size: 16px;
   line-height: 1.55;
   font-feature-settings: "ss01" 1, "cv11" 1;
+  overflow-x: hidden;
 }
+.scrollable::-webkit-scrollbar-thumb { background: var(--line-strong); }
+.scrollable::-webkit-scrollbar-track { background: transparent; }
 
 button, input, select, textarea { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
@@ -163,10 +206,7 @@ textarea:focus-visible {
   outline-offset: 3px;
 }
 
-::selection {
-  background: var(--accent);
-  color: var(--page);
-}
+::selection { background: var(--accent); color: var(--page); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -177,20 +217,12 @@ textarea:focus-visible {
   }
 }
 
-/* ─── Structural Grid Frame ──────────────────────────────────────────────── */
-
-/*
-  The .frame is a hard-bordered container.
-  .row divides into 12 fractional columns.
-  Each .cell shows its right border except the last child,
-  producing the vertical grid lines structurally (not via background tricks).
-*/
+/* ─── Grid Frame ─────────────────────────────────────────────────────────── */
 
 .frame {
   width: min(var(--frame), 100%);
   margin-inline: auto;
   border: 1px solid var(--line);
-  overflow: hidden;
 }
 
 .row {
@@ -203,18 +235,17 @@ textarea:focus-visible {
   border-bottom: 1px solid var(--line);
   border-right: 1px solid var(--line);
 }
+.cell:last-child { border-right: none; }
 
-/* Last cell in each row: no right border (frame handles it) */
-.cell:last-child {
-  border-right: none;
-}
-
-.pad   { padding: 1.4rem 1.5rem; }
-.pad-lg { padding: 2.75rem 1.75rem; }
+.pad    { padding: 1.5rem 1.75rem; }
+.pad-lg { padding: 3.5rem 1.75rem; }
+.pad-xl { padding: 5rem 1.75rem; }
 
 @media (max-width: 720px) {
-  .pad, .pad-lg { padding: 1.25rem 1rem; }
-  .frame { border-left: none; border-right: none; }
+  .pad    { padding: 1.25rem 1.1rem; }
+  .pad-lg { padding: 2rem 1.1rem; }
+  .pad-xl { padding: 2.5rem 1.1rem; }
+  .frame  { border-left: none; border-right: none; }
 }
 
 /* ─── Brand ──────────────────────────────────────────────────────────────── */
@@ -226,8 +257,7 @@ textarea:focus-visible {
   color: var(--ink);
   transition: opacity 0.15s ease;
 }
-
-.brand:hover { opacity: 0.75; }
+.brand:hover { opacity: 0.7; }
 
 .brand-mark {
   display: block;
@@ -236,8 +266,6 @@ textarea:focus-visible {
   flex: none;
   object-fit: contain;
 }
-
-/* In light mode the SVG paths are white — invert to show on light bg */
 @media (prefers-color-scheme: light) {
   .brand-mark { filter: invert(1); }
 }
@@ -248,7 +276,7 @@ textarea:focus-visible {
   letter-spacing: -0.045em;
 }
 
-/* ─── Buttons ─────────────────────────────────────────────────────────────── */
+/* ─── Buttons ────────────────────────────────────────────────────────────── */
 
 .btn-fill,
 .btn-line {
@@ -256,179 +284,230 @@ textarea:focus-visible {
   align-items: center;
   justify-content: center;
   height: 2.75rem;
-  padding: 0 1.25rem;
+  padding: 0 1.35rem;
   font-size: 0.88rem;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   border: 1px solid transparent;
   white-space: nowrap;
   transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.1s ease;
 }
+.btn-fill            { background: var(--ink); color: var(--page); }
+.btn-fill:hover      { background: var(--accent); color: #fff; }
+.btn-fill:active     { transform: scale(0.98); }
+.btn-line            { background: transparent; border-color: var(--line-strong); color: var(--ink); }
+.btn-line:hover      { border-color: var(--accent); color: var(--accent); }
+.btn-line:active     { transform: scale(0.98); }
 
-.btn-fill {
-  background: var(--ink);
-  color: var(--page);
-}
-
-.btn-fill:hover  { background: var(--accent); color: #fff; }
-.btn-fill:active { transform: scale(0.98); }
-
-.btn-line {
-  background: transparent;
-  border-color: var(--line-strong);
-  color: var(--ink);
-}
-
-.btn-line:hover  { border-color: var(--accent); color: var(--accent); }
-.btn-line:active { transform: scale(0.98); }
-
-/* ─── Typography utilities ───────────────────────────────────────────────── */
+/* ─── Typography ─────────────────────────────────────────────────────────── */
 
 .display {
   font-weight: 580;
   letter-spacing: -0.055em;
-  line-height: 0.95;
+  line-height: 0.94;
   text-wrap: balance;
 }
 
 .lede {
   max-width: 36rem;
   font-size: 1.05rem;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--ink-soft);
   text-wrap: pretty;
 }
 
 .kicker {
   font-family: var(--font-mono-plex), ui-monospace, monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
 }
 
-/* ─── Cell hover states ───────────────────────────────────────────────────── */
+/* ─── Cell interactions ──────────────────────────────────────────────────── */
 
-.cell-hover {
-  transition: background 0.2s ease;
+.cell-hover { transition: background 0.2s ease; }
+.cell-hover:hover { background: var(--surface); }
+
+/* spotlight hover — JS sets --mx --my via inline style */
+.spotlight {
+  position: relative;
+  overflow: hidden;
 }
-
-.cell-hover:hover {
-  background: var(--surface);
-}
-
-/* ─── Scroll-reveal ──────────────────────────────────────────────────────── */
-
-/*
-  .reveal starts invisible.
-  JS adds .is-visible when it enters the viewport.
-  CSS transition handles the motion.
-  Reduced-motion: skip to visible state instantly.
-*/
-
-.reveal {
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(227 93 43 / 0.07) 0%,
+    transparent 70%
+  );
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
 }
+.spotlight:hover::before { opacity: 1; }
+.spotlight > * { position: relative; z-index: 1; }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+.feature-cell {
+  transition: background 0.25s ease;
+  cursor: default;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
-/* Stagger delays for sibling reveals */
-.reveal-stagger > *       { opacity: 0; transform: translateY(14px); transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out); }
-.reveal-stagger.is-visible > *:nth-child(1) { opacity: 1; transform: none; transition-delay: 0.0s; }
-.reveal-stagger.is-visible > *:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.08s; }
-.reveal-stagger.is-visible > *:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.16s; }
-.reveal-stagger.is-visible > *:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.24s; }
-.reveal-stagger.is-visible > *:nth-child(5) { opacity: 1; transform: none; transition-delay: 0.32s; }
-.reveal-stagger.is-visible > *:nth-child(6) { opacity: 1; transform: none; transition-delay: 0.40s; }
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal-stagger > *,
-  .reveal-stagger.is-visible > * {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
+.feature-cell:hover { background: var(--surface-raised); }
+.feature-cell:hover .feature-num { color: var(--accent); }
+.feature-num { transition: color 0.25s ease; }
 
 /* ─── Hero load animations ───────────────────────────────────────────────── */
 
-.hero-logo  { animation: rise-in 0.5s var(--ease-spring) 0.05s both; }
-.hero-h1    { animation: rise-in 0.6s var(--ease-spring) 0.15s both; }
-.hero-lede  { animation: rise-in 0.6s var(--ease-spring) 0.25s both; }
-.hero-ctas  { animation: rise-in 0.6s var(--ease-spring) 0.35s both; }
-.hero-aside { animation: fade-in 0.6s ease 0.4s both; }
+.hero-logo  { animation: rise-in 0.6s var(--ease-spring) 0.05s both; }
+.hero-h1    { animation: rise-in 0.7s var(--ease-spring) 0.18s both; }
+.hero-lede  { animation: rise-in 0.7s var(--ease-spring) 0.3s  both; }
+.hero-ctas  { animation: rise-in 0.7s var(--ease-spring) 0.42s both; }
+.hero-aside { animation: fade-in 0.8s ease             0.5s  both; }
 
-/* Grid side cells stagger */
-.cell-anim-1 { animation: cell-flash 0.5s var(--ease-spring) 0.45s both; }
-.cell-anim-2 { animation: cell-flash 0.5s var(--ease-spring) 0.55s both; }
-.cell-anim-3 { animation: cell-flash 0.5s var(--ease-spring) 0.65s both; }
+.cell-anim-1 { animation: cell-flash 0.6s var(--ease-spring) 0.5s  both; }
+.cell-anim-2 { animation: cell-flash 0.6s var(--ease-spring) 0.62s both; }
+.cell-anim-3 { animation: cell-flash 0.6s var(--ease-spring) 0.74s both; }
 
-/* Nav items */
-.nav-anim > * {
-  animation: fade-in 0.3s ease both;
+.nav-anim > *:nth-child(1) { animation: fade-in 0.4s ease 0.08s both; }
+.nav-anim > *:nth-child(2) { animation: fade-in 0.4s ease 0.14s both; }
+.nav-anim > *:nth-child(3) { animation: fade-in 0.4s ease 0.2s  both; }
+.nav-anim > *:nth-child(4) { animation: fade-in 0.4s ease 0.26s both; }
+
+/* stat cells */
+.stat-num           { overflow: hidden; }
+.stat-num > span    { display: block; animation: ticker-up 0.55s var(--ease-spring) 0.6s both; }
+.cell-anim-2 .stat-num > span { animation-delay: 0.72s; }
+.cell-anim-3 .stat-num > span { animation-delay: 0.84s; }
+
+/* ─── Scroll reveal ──────────────────────────────────────────────────────── */
+
+/* Individual element */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
 }
-.nav-anim > *:nth-child(1) { animation-delay: 0.1s; }
-.nav-anim > *:nth-child(2) { animation-delay: 0.15s; }
-.nav-anim > *:nth-child(3) { animation-delay: 0.2s; }
-.nav-anim > *:nth-child(4) { animation-delay: 0.25s; }
+.reveal.is-visible { opacity: 1; transform: none; }
 
-/* ─── Accent line underline ──────────────────────────────────────────────── */
+/* Stagger children */
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+}
+.reveal-stagger.is-visible > *:nth-child(1)  { opacity:1; transform:none; transition-delay: 0s;    }
+.reveal-stagger.is-visible > *:nth-child(2)  { opacity:1; transform:none; transition-delay: 0.07s; }
+.reveal-stagger.is-visible > *:nth-child(3)  { opacity:1; transform:none; transition-delay: 0.14s; }
+.reveal-stagger.is-visible > *:nth-child(4)  { opacity:1; transform:none; transition-delay: 0.21s; }
+.reveal-stagger.is-visible > *:nth-child(5)  { opacity:1; transform:none; transition-delay: 0.28s; }
+.reveal-stagger.is-visible > *:nth-child(6)  { opacity:1; transform:none; transition-delay: 0.35s; }
+.reveal-stagger.is-visible > *:nth-child(7)  { opacity:1; transform:none; transition-delay: 0.42s; }
+.reveal-stagger.is-visible > *:nth-child(8)  { opacity:1; transform:none; transition-delay: 0.49s; }
 
-.accent-rule {
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-stagger > *,
+  .reveal-stagger.is-visible > * {
+    opacity: 1; transform: none; transition: none;
+  }
+}
+
+/* Count-up numbers on reveal */
+.count-reveal {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-spring);
+}
+.count-reveal.is-visible { opacity: 1; transform: none; }
+
+/* ─── Decorative grid lines (animated on scroll-reveal) ─────────────────── */
+
+.h-rule {
   display: block;
   height: 1px;
-  background: var(--accent);
+  background: var(--line-strong);
+  transform: scaleX(0);
   transform-origin: left;
-  animation: line-draw 0.8s var(--ease-spring) 0.5s both;
+  transition: transform 0.8s var(--ease-out);
 }
+.h-rule.is-visible { transform: scaleX(1); }
 
-/* ─── Ticker / number reveal ─────────────────────────────────────────────── */
-
-.stat-num {
-  overflow: hidden;
-}
-
-.stat-num span {
+.v-rule {
   display: block;
-  animation: ticker-up 0.5s var(--ease-spring) both;
+  width: 1px;
+  background: var(--line-strong);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.7s var(--ease-out);
+}
+.v-rule.is-visible { transform: scaleY(1); }
+
+/* ─── Giant decorative number (artcraft-style) ───────────────────────────── */
+
+/*
+  Sits at bottom-right of its `position: relative` parent cell.
+  Uses pointer-events: none so it never blocks clicks.
+  Parent needs `position: relative; overflow: hidden` to contain it.
+*/
+.section-num {
+  position: absolute;
+  bottom: -0.15em;        /* hang slightly below so top isn't cut */
+  right: 0.5rem;
+  font-size: clamp(6rem, 18vw, 14rem);
+  font-weight: 100;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line-strong);
+  user-select: none;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1s var(--ease-out);
+  z-index: 0;
+}
+.section-num.is-visible { opacity: 1; }
+
+/* ─── Text swap (mistral-style cycling emphasis) ─────────────────────────── */
+
+.text-swap-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
 }
 
-/* ─── Feature cell hover ─────────────────────────────────────────────────── */
+/* ─── Underline link animation ───────────────────────────────────────────── */
 
-.feature-cell {
-  transition: background 0.2s ease;
-  cursor: default;
+.ul-link {
+  position: relative;
+  display: inline-block;
+}
+.ul-link::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s var(--ease-out);
+}
+.ul-link:hover::after { transform: scaleX(1); }
+
+/* ─── SVG vector decoration ──────────────────────────────────────────────── */
+
+.vec-deco {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.08;
 }
 
-.feature-cell:hover {
-  background: var(--surface-raised);
-}
-
-.feature-cell:hover .feature-num {
-  color: var(--accent);
-  transition: color 0.2s ease;
-}
-
-/* ─── Horizon left border pulse on hover ─────────────────────────────────── */
-
-[style*="border-left"] {
-  transition: border-left-color 0.2s ease;
-}
-
-/* ─── App UI (non-landing) ───────────────────────────────────────────────── */
+/* ─── App shell ──────────────────────────────────────────────────────────── */
 
 .install-toast {
   position: fixed;

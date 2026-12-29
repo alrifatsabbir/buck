@@ -187,7 +187,7 @@ function GoalForm({ initial, onClose, onSave }: {
     >
       <section
         ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="goal-dialog-title"
-        className="w-full max-w-[520px] max-h-[90dvh] overflow-y-auto border border-line bg-surface-raised"
+        className="w-full max-w-[520px] max-h-[90dvh] overflow-y-auto scrollable border border-line bg-surface-raised"
         style={{ boxShadow: "var(--shadow-lg)", animation: "slide-up 0.25s var(--ease-spring) both" }}
       >
         <div className="flex items-start justify-between gap-4 border-b border-line px-6 py-5">
@@ -334,7 +334,7 @@ function ProgressNotesPanel({ goal, onClose, onUpdate }: {
             {saving ? "Adding..." : "Add note"}
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto space-y-2 p-5">
+        <div className="flex-1 overflow-y-auto scrollable space-y-2 p-5">
           {notes.length === 0 ? (
             <p className="py-8 text-center font-mono text-[0.84rem] text-muted">No notes yet.</p>
           ) : notes.map((n) => (
