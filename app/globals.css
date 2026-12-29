@@ -1,0 +1,284 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+
+  --page: #100e0c;
+  --surface: #181511;
+  --surface-raised: #1f1b16;
+  --surface-subtle: #141210;
+
+  --ink: #f2ebe0;
+  --ink-soft: #c4b8a6;
+  --muted: #7a7064;
+
+  --line: #2c2924;
+  --line-strong: #3d3830;
+
+  --accent: #e35d2b;
+  --accent-hi: #f07845;
+  --accent-dim: #b8441d;
+  --accent-wash: #2a1610;
+  --accent-wash2: #3a1c12;
+
+  --gold: #d4a84b;
+  --danger: #e25a4a;
+  --danger-wash: #2a1210;
+
+  --chart-line: #e35d2b;
+
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.4), 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 16px rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 20px 60px rgb(0 0 0 / 0.6);
+
+  --cols: 12;
+  --frame: 72rem;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+
+    --page: #f4efe4;
+    --surface: #faf6ee;
+    --surface-raised: #ffffff;
+    --surface-subtle: #ebe4d4;
+
+    --ink: #1c1612;
+    --ink-soft: #4a4036;
+    --muted: #7a6e60;
+
+    --line: #ddd4c4;
+    --line-strong: #c9bfae;
+
+    --accent: #c2410c;
+    --accent-hi: #9a3412;
+    --accent-dim: #7c2d12;
+    --accent-wash: #fde8dc;
+    --accent-wash2: #fbd5c0;
+
+    --gold: #a16207;
+    --danger: #b42318;
+    --danger-wash: #fde8e6;
+
+    --shadow-sm: 0 1px 3px rgb(28 22 18 / 0.08);
+    --shadow-md: 0 4px 16px rgb(28 22 18 / 0.1);
+    --shadow-lg: 0 20px 60px rgb(28 22 18 / 0.12);
+  }
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-hi: var(--accent-hi);
+  --color-accent-dim: var(--accent-dim);
+  --color-accent-wash: var(--accent-wash);
+  --color-accent-wash2: var(--accent-wash2);
+  --color-gold: var(--gold);
+  --color-danger: var(--danger);
+  --color-danger-wash: var(--danger-wash);
+
+  --font-sans: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-plex), ui-monospace, monospace;
+
+  --animate-rise-in: rise-in 0.45s var(--ease-spring) both;
+  --animate-slide-up: slide-up 0.35s var(--ease-spring) both;
+  --animate-fade-in: fade-in 0.18s ease both;
+  --animate-skeleton-pulse: skeleton-pulse 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes rise-in {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes slide-up {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes skeleton-pulse {
+  from { opacity: 0.4; }
+  to { opacity: 0.9; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-width: 320px;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  font-feature-settings: "ss01" 1, "cv11" 1;
+}
+
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+button:disabled { cursor: not-allowed; opacity: 0.5; }
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--page);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Structural 12-column frame — shared borders, no floating cards */
+.frame {
+  width: min(var(--frame), 100%);
+  margin-inline: auto;
+  border: 1px solid var(--line);
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
+  background-size: calc(100% / var(--cols)) 100%;
+  background-repeat: repeat;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.cell {
+  min-width: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.pad {
+  padding: 1.35rem 1.5rem;
+}
+
+.pad-lg {
+  padding: 2.5rem 1.75rem;
+}
+
+@media (max-width: 720px) {
+  .pad, .pad-lg { padding: 1.15rem 1rem; }
+  .frame { border-left: none; border-right: none; }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--ink);
+}
+
+.brand-mark {
+  display: block;
+  width: 1.4rem;
+  height: 2rem;
+  flex: none;
+}
+
+@media (prefers-color-scheme: light) {
+  .brand-mark { filter: invert(1); }
+}
+
+.brand-word {
+  font-size: 1.05rem;
+  font-weight: 640;
+  letter-spacing: -0.04em;
+}
+
+.btn-fill,
+.btn-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.75rem;
+  padding: 0 1.15rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  border: 1px solid transparent;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-fill {
+  background: var(--ink);
+  color: var(--page);
+}
+
+.btn-fill:hover { background: var(--accent); color: #fff; }
+
+.btn-line {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.btn-line:hover { border-color: var(--ink); }
+
+.display {
+  font-weight: 560;
+  letter-spacing: -0.055em;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 36rem;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.kicker {
+  font-family: var(--font-mono-plex), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.install-toast {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%);
+  max-width: min(36rem, calc(100% - 2rem));
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-size: 0.82rem;
+  box-shadow: var(--shadow-md);
+}
