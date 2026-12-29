@@ -3,36 +3,34 @@
 :root {
   color-scheme: dark;
 
-  --page: #100e0c;
-  --surface: #181511;
-  --surface-raised: #1f1b16;
-  --surface-subtle: #141210;
+  --page: #0d0c0a;
+  --surface: #131210;
+  --surface-raised: #1a1815;
+  --surface-subtle: #0f0e0c;
 
-  --ink: #f2ebe0;
-  --ink-soft: #c4b8a6;
-  --muted: #7a7064;
+  --ink: #f0e8d8;
+  --ink-soft: #bfb2a0;
+  --muted: #6e6459;
 
-  --line: #2c2924;
-  --line-strong: #3d3830;
+  --line: #252219;
+  --line-strong: #35312a;
 
   --accent: #e35d2b;
   --accent-hi: #f07845;
   --accent-dim: #b8441d;
-  --accent-wash: #2a1610;
-  --accent-wash2: #3a1c12;
+  --accent-wash: #251408;
+  --accent-wash2: #321a0a;
 
   --gold: #d4a84b;
   --danger: #e25a4a;
-  --danger-wash: #2a1210;
-
-  --chart-line: #e35d2b;
+  --danger-wash: #221009;
 
   --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
-  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.4), 0 1px 2px rgb(0 0 0 / 0.3);
-  --shadow-md: 0 4px 16px rgb(0 0 0 / 0.5);
-  --shadow-lg: 0 20px 60px rgb(0 0 0 / 0.6);
+  --ease-out: cubic-bezier(0.0, 0.0, 0.2, 1);
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.5), 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 16px rgb(0 0 0 / 0.6);
+  --shadow-lg: 0 20px 60px rgb(0 0 0 / 0.7);
 
-  --cols: 12;
   --frame: 72rem;
 }
 
@@ -40,17 +38,17 @@
   :root {
     color-scheme: light;
 
-    --page: #f4efe4;
-    --surface: #faf6ee;
+    --page: #f0ebe0;
+    --surface: #f8f4ec;
     --surface-raised: #ffffff;
-    --surface-subtle: #ebe4d4;
+    --surface-subtle: #e8e1d0;
 
-    --ink: #1c1612;
-    --ink-soft: #4a4036;
-    --muted: #7a6e60;
+    --ink: #18140e;
+    --ink-soft: #3e3628;
+    --muted: #72665a;
 
-    --line: #ddd4c4;
-    --line-strong: #c9bfae;
+    --line: #d8cebc;
+    --line-strong: #c4b8a4;
 
     --accent: #c2410c;
     --accent-hi: #9a3412;
@@ -62,9 +60,9 @@
     --danger: #b42318;
     --danger-wash: #fde8e6;
 
-    --shadow-sm: 0 1px 3px rgb(28 22 18 / 0.08);
-    --shadow-md: 0 4px 16px rgb(28 22 18 / 0.1);
-    --shadow-lg: 0 20px 60px rgb(28 22 18 / 0.12);
+    --shadow-sm: 0 1px 3px rgb(24 20 14 / 0.1);
+    --shadow-md: 0 4px 16px rgb(24 20 14 / 0.12);
+    --shadow-lg: 0 20px 60px rgb(24 20 14 / 0.14);
   }
 }
 
@@ -90,28 +88,47 @@
   --font-sans: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-plex), ui-monospace, monospace;
 
-  --animate-rise-in: rise-in 0.45s var(--ease-spring) both;
+  --animate-rise-in: rise-in 0.5s var(--ease-spring) both;
   --animate-slide-up: slide-up 0.35s var(--ease-spring) both;
-  --animate-fade-in: fade-in 0.18s ease both;
+  --animate-fade-in: fade-in 0.2s ease both;
   --animate-skeleton-pulse: skeleton-pulse 1.6s ease-in-out infinite alternate;
+  --animate-cell-flash: cell-flash 0.6s var(--ease-spring) both;
 }
 
 @keyframes rise-in {
-  from { transform: translateY(14px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  from { transform: translateY(18px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
 }
 @keyframes slide-up {
-  from { transform: translateY(20px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  from { transform: translateY(24px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
 }
 @keyframes fade-in {
   from { opacity: 0; }
-  to { opacity: 1; }
+  to   { opacity: 1; }
 }
 @keyframes skeleton-pulse {
   from { opacity: 0.4; }
-  to { opacity: 0.9; }
+  to   { opacity: 0.9; }
 }
+@keyframes cell-flash {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes line-draw {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+@keyframes ticker-up {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+@keyframes shimmer {
+  from { background-position: -200% center; }
+  to   { background-position: 200% center; }
+}
+
+/* ─── Reset ──────────────────────────────────────────────────────────────── */
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -160,62 +177,97 @@ textarea:focus-visible {
   }
 }
 
-/* Structural 12-column frame — shared borders, no floating cards */
+/* ─── Structural Grid Frame ──────────────────────────────────────────────── */
+
+/*
+  The .frame is a hard-bordered container.
+  .row divides into 12 fractional columns.
+  Each .cell shows its right border except the last child,
+  producing the vertical grid lines structurally (not via background tricks).
+*/
+
 .frame {
   width: min(var(--frame), 100%);
   margin-inline: auto;
   border: 1px solid var(--line);
-  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
-  background-size: calc(100% / var(--cols)) 100%;
-  background-repeat: repeat;
+  overflow: hidden;
 }
 
 .row {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
+  position: relative;
+}
+
+/* Structural column dividers */
+.row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      transparent,
+      transparent calc(100% / 12 - 1px),
+      var(--line) calc(100% / 12 - 1px),
+      var(--line) calc(100% / 12)
+    );
+  pointer-events: none;
+  z-index: 0;
 }
 
 .cell {
   min-width: 0;
   border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 1;
 }
 
-.pad {
-  padding: 1.35rem 1.5rem;
+/* Right border on cells except last */
+.cell:not(:last-child) {
+  border-right: 1px solid var(--line);
 }
 
-.pad-lg {
-  padding: 2.5rem 1.75rem;
-}
+.pad   { padding: 1.4rem 1.5rem; }
+.pad-lg { padding: 2.75rem 1.75rem; }
 
 @media (max-width: 720px) {
-  .pad, .pad-lg { padding: 1.15rem 1rem; }
+  .pad, .pad-lg { padding: 1.25rem 1rem; }
   .frame { border-left: none; border-right: none; }
 }
+
+/* ─── Brand ──────────────────────────────────────────────────────────────── */
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.6rem;
   color: var(--ink);
+  transition: opacity 0.15s ease;
 }
+
+.brand:hover { opacity: 0.75; }
 
 .brand-mark {
   display: block;
-  width: 1.4rem;
-  height: 2rem;
+  width: 1.5rem;
+  height: 1.5rem;
   flex: none;
+  object-fit: contain;
 }
 
+/* In light mode the SVG paths are white — invert to show on light bg */
 @media (prefers-color-scheme: light) {
   .brand-mark { filter: invert(1); }
 }
 
 .brand-word {
-  font-size: 1.05rem;
-  font-weight: 640;
-  letter-spacing: -0.04em;
+  font-size: 1.1rem;
+  font-weight: 680;
+  letter-spacing: -0.045em;
 }
+
+/* ─── Buttons ─────────────────────────────────────────────────────────────── */
 
 .btn-fill,
 .btn-line {
@@ -223,12 +275,13 @@ textarea:focus-visible {
   align-items: center;
   justify-content: center;
   height: 2.75rem;
-  padding: 0 1.15rem;
-  font-size: 0.9rem;
+  padding: 0 1.25rem;
+  font-size: 0.88rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   border: 1px solid transparent;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.1s ease;
 }
 
 .btn-fill {
@@ -236,7 +289,8 @@ textarea:focus-visible {
   color: var(--page);
 }
 
-.btn-fill:hover { background: var(--accent); color: #fff; }
+.btn-fill:hover  { background: var(--accent); color: #fff; }
+.btn-fill:active { transform: scale(0.98); }
 
 .btn-line {
   background: transparent;
@@ -244,29 +298,150 @@ textarea:focus-visible {
   color: var(--ink);
 }
 
-.btn-line:hover { border-color: var(--ink); }
+.btn-line:hover  { border-color: var(--accent); color: var(--accent); }
+.btn-line:active { transform: scale(0.98); }
+
+/* ─── Typography utilities ───────────────────────────────────────────────── */
 
 .display {
-  font-weight: 560;
+  font-weight: 580;
   letter-spacing: -0.055em;
-  line-height: 0.96;
+  line-height: 0.95;
   text-wrap: balance;
 }
 
 .lede {
   max-width: 36rem;
   font-size: 1.05rem;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--ink-soft);
   text-wrap: pretty;
 }
 
 .kicker {
   font-family: var(--font-mono-plex), ui-monospace, monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--accent);
 }
+
+/* ─── Cell hover states ───────────────────────────────────────────────────── */
+
+.cell-hover {
+  transition: background 0.2s ease;
+}
+
+.cell-hover:hover {
+  background: var(--surface);
+}
+
+/* ─── Scroll-reveal ──────────────────────────────────────────────────────── */
+
+/*
+  .reveal starts invisible.
+  JS adds .is-visible when it enters the viewport.
+  CSS transition handles the motion.
+  Reduced-motion: skip to visible state instantly.
+*/
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Stagger delays for sibling reveals */
+.reveal-stagger > *       { opacity: 0; transform: translateY(14px); transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out); }
+.reveal-stagger.is-visible > *:nth-child(1) { opacity: 1; transform: none; transition-delay: 0.0s; }
+.reveal-stagger.is-visible > *:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.08s; }
+.reveal-stagger.is-visible > *:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.16s; }
+.reveal-stagger.is-visible > *:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.24s; }
+.reveal-stagger.is-visible > *:nth-child(5) { opacity: 1; transform: none; transition-delay: 0.32s; }
+.reveal-stagger.is-visible > *:nth-child(6) { opacity: 1; transform: none; transition-delay: 0.40s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-stagger > *,
+  .reveal-stagger.is-visible > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ─── Hero load animations ───────────────────────────────────────────────── */
+
+.hero-logo  { animation: rise-in 0.5s var(--ease-spring) 0.05s both; }
+.hero-h1    { animation: rise-in 0.6s var(--ease-spring) 0.15s both; }
+.hero-lede  { animation: rise-in 0.6s var(--ease-spring) 0.25s both; }
+.hero-ctas  { animation: rise-in 0.6s var(--ease-spring) 0.35s both; }
+.hero-aside { animation: fade-in 0.6s ease 0.4s both; }
+
+/* Grid side cells stagger */
+.cell-anim-1 { animation: cell-flash 0.5s var(--ease-spring) 0.45s both; }
+.cell-anim-2 { animation: cell-flash 0.5s var(--ease-spring) 0.55s both; }
+.cell-anim-3 { animation: cell-flash 0.5s var(--ease-spring) 0.65s both; }
+
+/* Nav items */
+.nav-anim > * {
+  animation: fade-in 0.3s ease both;
+}
+.nav-anim > *:nth-child(1) { animation-delay: 0.1s; }
+.nav-anim > *:nth-child(2) { animation-delay: 0.15s; }
+.nav-anim > *:nth-child(3) { animation-delay: 0.2s; }
+.nav-anim > *:nth-child(4) { animation-delay: 0.25s; }
+
+/* ─── Accent line underline ──────────────────────────────────────────────── */
+
+.accent-rule {
+  display: block;
+  height: 1px;
+  background: var(--accent);
+  transform-origin: left;
+  animation: line-draw 0.8s var(--ease-spring) 0.5s both;
+}
+
+/* ─── Ticker / number reveal ─────────────────────────────────────────────── */
+
+.stat-num {
+  overflow: hidden;
+}
+
+.stat-num span {
+  display: block;
+  animation: ticker-up 0.5s var(--ease-spring) both;
+}
+
+/* ─── Feature cell hover ─────────────────────────────────────────────────── */
+
+.feature-cell {
+  transition: background 0.2s ease;
+  cursor: default;
+}
+
+.feature-cell:hover {
+  background: var(--surface-raised);
+}
+
+.feature-cell:hover .feature-num {
+  color: var(--accent);
+  transition: color 0.2s ease;
+}
+
+/* ─── App UI (non-landing) ───────────────────────────────────────────────── */
 
 .install-toast {
   position: fixed;
@@ -281,4 +456,5 @@ textarea:focus-visible {
   color: var(--ink);
   font-size: 0.82rem;
   box-shadow: var(--shadow-md);
+  animation: slide-up 0.3s var(--ease-spring) both;
 }

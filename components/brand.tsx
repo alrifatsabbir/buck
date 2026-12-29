@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export function Brand({
   href = "/",
@@ -9,14 +10,14 @@ export function Brand({
 }) {
   return (
     <Link href={href} prefetch={false} aria-label="Buck home" className="brand">
-      <svg
+      <Image
+        src="/buck.svg"
+        alt=""
+        width={24}
+        height={24}
         className="brand-mark"
-        viewBox="42 56 70 100"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <image href="/buck.svg" width="240" height="240" />
-      </svg>
+        priority
+      />
       {word ? <span className="brand-word">Buck</span> : null}
     </Link>
   );
