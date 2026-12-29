@@ -34,6 +34,12 @@ export type ProgressNote = {
   createdAt: string;
 };
 
+export type GoalProgress = {
+  target:  number;
+  current: number;
+  unit:    string;   /* "BDT", "km", "pages", "%" – freeform */
+};
+
 export type Goal = {
   id: string;
   title: string;
@@ -47,8 +53,8 @@ export type Goal = {
   pinned: boolean;
   createdAt: string;
   completedAt: string | null;
-  /** emoji or short symbol the user picks (optional) */
   emoji?: string;
+  progress?: GoalProgress;   /* numeric progress – optional */
 };
 
 const DB_NAME    = "little-by-little";
@@ -143,6 +149,7 @@ function normalize(
     notes:         "",
     targetDate:    "",
     completedAt:   null,
+    progress:      undefined,
     ...raw,
   } as Goal;
 }

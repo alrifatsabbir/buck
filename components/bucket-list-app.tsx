@@ -14,6 +14,7 @@ import {
   type Goal,
   type GoalCategory,
   type GoalPriority,
+  type GoalProgress,
   type GoalStatus,
   type GoalTimeHorizon,
   type ProgressNote,
@@ -39,7 +40,7 @@ type StorageState = "persistent" | "standard" | "unknown";
 type Draft = Pick<
   Goal,
   "title" | "category" | "timeHorizon" | "priority" | "notes" | "targetDate" | "pinned" | "emoji"
->;
+> & { progress: GoalProgress | null };
 
 const EMPTY_DRAFT: Draft = {
   title: "",
@@ -50,6 +51,7 @@ const EMPTY_DRAFT: Draft = {
   targetDate: "",
   pinned: false,
   emoji: "",
+  progress: null,
 };
 
 /* ─── Helpers ───────────────────────────────────────────────────────────── */
@@ -137,11 +139,15 @@ function GoalForm({ initial, onClose, onSave }: {
   const [draft, setDraft] = useState<Draft>(
     initial
       ? {
-          title: initial.title, category: initial.category,
+          title:       initial.title,
+          category:    initial.category,
           timeHorizon: initial.timeHorizon ?? "someday",
-          priority: initial.priority ?? "medium", notes: initial.notes,
-          targetDate: initial.targetDate, pinned: initial.pinned ?? false,
-          emoji: initial.emoji ?? "",
+          priority:    initial.priority ?? "medium",
+          notes:       initial.notes,
+          targetDate:  initial.targetDate,
+          pinned:      initial.pinned ?? false,
+          emoji:       initial.emoji ?? "",
+          progress:    initial.progress ?? null,
         }
       : EMPTY_DRAFT,
   );
@@ -200,22 +206,27 @@ function GoalForm({ initial, onClose, onSave }: {
           <button aria-label="Close" onClick={onClose} type="button" className="mt-1 grid h-7 w-7 flex-none place-items-center border border-line text-muted transition-colors hover:border-line-strong hover:text-ink"><IconX /></button>
         </div>
 
-        <form onSubmit={submit} className="grid gap-4 p-6">
+        <form onSubmit={submit} className="grid gap-5 p-6">
           {/* Emoji + Title */}
           <label className="grid gap-1.5">
             <span className="text-[0.76rem] font-semibold text-ink-soft">What do you want to do?</span>
-            <div className="flex gap-2">
+            <div className="flex gap-2 items-start">
               <input
                 maxLength={4} placeholder="✦" value={draft.emoji ?? ""}
                 onChange={(e) => setDraft({ ...draft, emoji: e.target.value })}
-                className={`${inp} w-14 text-center text-lg`}
+                className={`${inp} w-14 text-center text-lg flex-none`}
                 aria-label="Optional emoji or symbol"
               />
-              <input
-                autoFocus maxLength={120} placeholder="See the northern lights" required
+              <textarea
+                autoFocus
+                maxLength={120}
+                placeholder="Save 100,000 BDT for Japan trip"
+                required
+                rows={2}
                 value={draft.title}
                 onChange={(e) => setDraft({ ...draft, title: e.target.value })}
-                className={`${inp} flex-1`}
+                className={`${inp} flex-1 resize-none`}
+                style={{ minHeight: "52px" }}
               />
             </div>
           </label>
@@ -263,6 +274,113 @@ function GoalForm({ initial, onClose, onSave }: {
             <span className="text-[0.76rem] font-semibold text-ink-soft">Target date (optional)</span>
             <input type="date" value={draft.targetDate} onChange={(e) => setDraft({ ...draft, targetDate: e.target.value })} className={inp} />
           </label>
+
+          {/* ── Numeric progress tracker ── */}
+          <fieldset className="border border-line p-4 grid gap-3">
+            <legend className="px-1 text-[0.76rem] font-semibold text-ink-soft">
+              Progress tracker <span className="font-normal text-muted">(optional)</span>
+            </legend>
+
+            {/* Toggle */}
+            <div
+              className="flex cursor-pointer items-center gap-3 select-none"
+              onClick={() =>
+                setDraft({
+                  ...draft,
+                  progress: draft.progress
+                    ? null
+                    : { target: 100, current: 0, unit: "%" },
+                })
+              }
+            >
+              <div className={`relative h-5 w-9 flex-none border transition-all duration-150 ${draft.progress ? "border-accent bg-accent" : "border-line-strong bg-page"}`}>
+                <span className={`absolute top-0.5 h-3.5 w-3.5 bg-white shadow-sm transition-all duration-150 ${draft.progress ? "left-[18px]" : "left-0.5"}`} />
+              </div>
+              <span className="text-[0.84rem] text-ink-soft">
+                {draft.progress ? "Tracking numeric progress" : "Add a numeric target to track"}
+              </span>
+            </div>
+
+            {/* Fields — only shown when enabled */}
+            {draft.progress && (
+              <div className="grid gap-3">
+                {/* Unit */}
+                <label className="grid gap-1.5">
+                  <span className="text-[0.76rem] font-semibold text-ink-soft">Unit</span>
+                  <input
+                    type="text"
+                    maxLength={16}
+                    placeholder="BDT, km, pages, books, %…"
+                    value={draft.progress.unit}
+                    onChange={(e) =>
+                      setDraft({ ...draft, progress: { ...draft.progress!, unit: e.target.value } })
+                    }
+                    className={inp}
+                  />
+                </label>
+
+                {/* Target + Current side by side */}
+                <div className="grid grid-cols-2 gap-3">
+                  <label className="grid gap-1.5">
+                    <span className="text-[0.76rem] font-semibold text-ink-soft">Target</span>
+                    <input
+                      type="number"
+                      min={0}
+                      step="any"
+                      placeholder="100000"
+                      value={draft.progress.target || ""}
+                      onChange={(e) =>
+                        setDraft({ ...draft, progress: { ...draft.progress!, target: parseFloat(e.target.value) || 0 } })
+                      }
+                      className={inp}
+                    />
+                  </label>
+                  <label className="grid gap-1.5">
+                    <span className="text-[0.76rem] font-semibold text-ink-soft">Current</span>
+                    <input
+                      type="number"
+                      min={0}
+                      step="any"
+                      placeholder="80000"
+                      value={draft.progress.current || ""}
+                      onChange={(e) =>
+                        setDraft({ ...draft, progress: { ...draft.progress!, current: parseFloat(e.target.value) || 0 } })
+                      }
+                      className={inp}
+                    />
+                  </label>
+                </div>
+
+                {/* Live preview bar */}
+                {draft.progress.target > 0 && (
+                  <div>
+                    <div className="flex justify-between items-baseline mb-1.5">
+                      <span className="font-mono text-[0.65rem] text-muted">Progress</span>
+                      <span className="font-mono text-[0.72rem] font-semibold text-ink">
+                        {Math.min(100, Math.round((draft.progress.current / draft.progress.target) * 100))}%
+                      </span>
+                    </div>
+                    <div className="h-1.5 w-full bg-line overflow-hidden">
+                      <div
+                        className="h-full bg-accent transition-all duration-300"
+                        style={{
+                          width: `${Math.min(100, (draft.progress.current / draft.progress.target) * 100)}%`,
+                        }}
+                      />
+                    </div>
+                    <div className="flex justify-between mt-1">
+                      <span className="font-mono text-[0.65rem] text-muted">
+                        {draft.progress.current.toLocaleString()} {draft.progress.unit}
+                      </span>
+                      <span className="font-mono text-[0.65rem] text-muted">
+                        {draft.progress.target.toLocaleString()} {draft.progress.unit}
+                      </span>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </fieldset>
 
           {/* Notes */}
           <label className="grid gap-1.5">
@@ -367,6 +485,9 @@ function GoalCard({ goal, onComplete, onEdit, onRemove, onNotes, onTogglePin }: 
   const days    = goal.targetDate && !done ? daysUntil(goal.targetDate) : null;
   const isOver  = days !== null && days < 0;
   const isSoon  = days !== null && days >= 0 && days <= 14;
+  const pct     = goal.progress && goal.progress.target > 0
+    ? Math.min(100, Math.round((goal.progress.current / goal.progress.target) * 100))
+    : 0;
 
   const leftColor = isOver ? "var(--danger)" : isSoon ? "var(--gold)" : goal.pinned ? "var(--accent)" : goal.priority === "high" ? "var(--danger)" : HORIZON_ACCENT[goal.timeHorizon ?? "someday"];
 
@@ -412,6 +533,34 @@ function GoalCard({ goal, onComplete, onEdit, onRemove, onNotes, onTogglePin }: 
             </span>
           )}
         </div>
+
+        {/* Numeric progress bar */}
+        {goal.progress && goal.progress.target > 0 && (
+          <div className="mt-2.5">
+            <div className="flex justify-between items-baseline mb-1">
+              <span className="font-mono text-[0.62rem] text-muted">
+                {goal.progress.current.toLocaleString()} / {goal.progress.target.toLocaleString()} {goal.progress.unit}
+              </span>
+              <span className="font-mono text-[0.65rem] font-semibold" style={{
+                color: pct >= 100 ? "var(--accent)" : pct >= 60 ? "var(--gold)" : "var(--ink-soft)"
+              }}>
+                {pct}%
+              </span>
+            </div>
+            {/* Track */}
+            <div className="relative h-[3px] w-full bg-line overflow-hidden">
+              <div
+                className="absolute left-0 top-0 h-full transition-all duration-500"
+                style={{
+                  width: `${pct}%`,
+                  background: pct >= 100
+                    ? "var(--accent)"
+                    : `linear-gradient(to right, var(--accent-dim), var(--accent))`,
+                }}
+              />
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Actions */}
@@ -744,6 +893,7 @@ export function BucketListApp() {
       targetDate:    draft.targetDate,
       pinned:        draft.pinned,
       emoji:         draft.emoji ?? "",
+      progress:      draft.progress ?? undefined,
       status:        existing?.status ?? "planned",
       createdAt:     existing?.createdAt ?? new Date().toISOString(),
       completedAt:   existing?.completedAt ?? null,
