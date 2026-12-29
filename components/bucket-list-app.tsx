@@ -171,7 +171,7 @@ function GoalForm({
         role="dialog"
         aria-modal="true"
         aria-labelledby="goal-dialog-title"
-        className="w-full max-w-[480px] max-h-[90dvh] overflow-y-auto rounded-xl border border-line bg-surface-raised"
+        className="w-full max-w-[480px] max-h-[90dvh] overflow-y-auto border border-line bg-surface-raised"
         style={{ boxShadow: "var(--shadow-lg)", animation: "slide-up 0.25s var(--ease-spring) both" }}
       >
         {/* Header */}
@@ -334,7 +334,7 @@ function ProgressNotesPanel({
         role="dialog"
         aria-modal="true"
         aria-label={`Progress notes — ${goal.title}`}
-        className="flex w-full max-w-[520px] max-h-[80dvh] flex-col rounded-xl border border-line bg-surface-raised"
+        className="flex w-full max-w-[520px] max-h-[80dvh] flex-col border border-line bg-surface-raised"
         style={{ boxShadow: "var(--shadow-lg)", animation: "slide-up 0.25s var(--ease-spring) both" }}
       >
         {/* Header */}
@@ -419,29 +419,27 @@ function GoalCard({
   const isOverdue = days !== null && days < 0;
   const isDueSoon = days !== null && days >= 0 && days <= 14;
 
-  // Left border accent
-  const accentBorder = isOverdue
-    ? "border-l-2 border-l-danger"
-    : isDueSoon
-    ? "border-l-2 border-l-gold"
-    : goal.pinned
-    ? "border-l-2 border-l-accent"
-    : goal.priority === "high"
-    ? "border-l-2 border-l-danger/60"
-    : "border-l-2 border-l-transparent";
+  const accentColor = isOverdue ? "var(--danger)"
+    : isDueSoon ? "var(--gold)"
+    : goal.pinned ? "var(--accent)"
+    : goal.priority === "high" ? "var(--danger)"
+    : "transparent";
 
   return (
     <article
-      className={`group rounded-xl border border-line bg-surface pl-4 pr-4 py-4 transition-all duration-150 hover:border-line-strong hover:bg-surface-raised ${accentBorder}`}
-      style={{ animation: "rise-in 0.3s var(--ease-spring) both" }}
+      className="row group transition-colors duration-100 hover:bg-surface"
+      style={{
+        borderLeft: `2px solid ${accentColor}`,
+        animation: "rise-in 0.3s var(--ease-spring) both",
+      }}
     >
-      <div className="flex items-start gap-3.5">
-        {/* Checkbox */}
+      {/* Checkbox col */}
+      <div className="cell col-span-1 flex items-center justify-center py-4">
         <button
           type="button"
           aria-label={done ? `Unmark "${goal.title}"` : `Mark "${goal.title}" as done`}
           onClick={onComplete}
-          className={`mt-0.5 grid h-5 w-5 flex-none place-items-center rounded-full border-[1.5px] transition-all hover:scale-110 ${
+          className={`grid h-5 w-5 place-items-center border transition-all hover:scale-110 ${
             done
               ? "border-accent bg-accent text-white"
               : "border-line-strong bg-transparent hover:border-accent"
@@ -449,68 +447,57 @@ function GoalCard({
         >
           {done && <IconCheck />}
         </button>
-
-        <div className="min-w-0 flex-1">
-          {/* Title + badges */}
-          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-            {goal.pinned && (
-              <span className="text-accent" aria-label="Pinned"><IconPin /></span>
-            )}
-            <h3 className={`text-[0.95rem] font-[550] leading-snug tracking-[-0.02em] overflow-wrap-anywhere ${
-              done ? "text-muted line-through decoration-muted/40" : "text-ink"
-            }`}>
-              {goal.title}
-            </h3>
-            <span className={`inline-flex h-5 items-center rounded px-2 font-mono text-[0.6rem] font-semibold uppercase tracking-wide ${CAT_STYLES[goal.category]}`}>
-              {goal.category}
-            </span>
-            {goal.priority !== "medium" && (
-              <span className={`inline-flex h-5 items-center rounded px-2 font-mono text-[0.6rem] font-semibold uppercase tracking-wide ${PRIORITY_STYLES[goal.priority]}`}>
-                {goal.priority}
-              </span>
-            )}
-          </div>
-
-          {/* Notes excerpt */}
-          {goal.notes && (
-            <p className="mt-1 line-clamp-2 text-[0.78rem] leading-relaxed text-muted">{goal.notes}</p>
-          )}
-
-          {/* Meta row */}
-          <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5">
-            {goal.targetDate && (
-              <p className={`font-mono text-[0.72rem] tabular-nums ${
-                isOverdue ? "font-semibold text-danger"
-                : isDueSoon ? "font-medium text-gold"
-                : "text-muted"
-              }`}>
-                {done && goal.completedAt
-                  ? `Completed ${fmtDate(goal.completedAt.slice(0, 10))}`
-                  : isOverdue
-                  ? `Overdue - ${fmtShort(goal.targetDate)}`
-                  : isDueSoon
-                  ? `Due ${fmtShort(goal.targetDate)}`
-                  : `By ${fmtDate(goal.targetDate)}`}
-              </p>
-            )}
-            {(goal.progressNotes?.length ?? 0) > 0 && (
-              <p className="flex items-center gap-1 font-mono text-[0.7rem] text-muted">
-                <IconNote />
-                {goal.progressNotes.length}
-              </p>
-            )}
-          </div>
-        </div>
       </div>
 
-      {/* Actions — fade in on hover */}
-      <div className="mt-3 flex items-center gap-1 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100 max-sm:opacity-100">
-        <Btn onClick={onNotes} label={`Progress notes for ${goal.title}`}>Notes</Btn>
+      {/* Title + meta col */}
+      <div className="cell col-span-7 sm:col-span-8 py-3.5 pr-4 pl-2">
+        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+          {goal.pinned && <span className="text-accent" aria-label="Pinned"><IconPin /></span>}
+          <h3 className={`text-[0.93rem] font-[550] leading-snug tracking-[-0.02em] ${
+            done ? "text-muted line-through decoration-muted/40" : "text-ink"
+          }`}>
+            {goal.title}
+          </h3>
+          <span className={`inline-flex h-[1.1rem] items-center px-1.5 font-mono text-[0.58rem] font-semibold uppercase tracking-wide ${CAT_STYLES[goal.category]}`}>
+            {goal.category}
+          </span>
+          {goal.priority !== "medium" && (
+            <span className={`inline-flex h-[1.1rem] items-center px-1.5 font-mono text-[0.58rem] font-semibold uppercase tracking-wide ${PRIORITY_STYLES[goal.priority]}`}>
+              {goal.priority}
+            </span>
+          )}
+        </div>
+        {goal.notes && (
+          <p className="mt-1 line-clamp-1 text-[0.78rem] leading-relaxed text-muted">{goal.notes}</p>
+        )}
+        {goal.targetDate && (
+          <p className={`mt-0.5 font-mono text-[0.7rem] tabular-nums ${
+            isOverdue ? "text-danger font-semibold"
+            : isDueSoon ? "text-gold font-medium"
+            : "text-muted"
+          }`}>
+            {done && goal.completedAt
+              ? `Done ${fmtDate(goal.completedAt.slice(0, 10))}`
+              : isOverdue ? `Overdue - ${fmtShort(goal.targetDate)}`
+              : isDueSoon ? `Due ${fmtShort(goal.targetDate)}`
+              : `By ${fmtDate(goal.targetDate)}`}
+          </p>
+        )}
+      </div>
+
+      {/* Actions col — always visible on mobile, fade in on desktop */}
+      <div className="cell col-span-4 sm:col-span-3 flex items-center justify-end gap-0 py-3.5 pr-4 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100 max-sm:opacity-100">
+        {(goal.progressNotes?.length ?? 0) > 0 && (
+          <span className="mr-2 flex items-center gap-1 font-mono text-[0.65rem] text-muted">
+            <IconNote />{goal.progressNotes.length}
+          </span>
+        )}
+        <Btn onClick={onNotes} label={`Notes for ${goal.title}`}>Notes</Btn>
         <Btn onClick={onEdit} label={`Edit ${goal.title}`}>Edit</Btn>
-        <Btn onClick={onTogglePin} label={goal.pinned ? `Unpin ${goal.title}` : `Pin ${goal.title}`}>
+        <Btn onClick={onTogglePin} label={goal.pinned ? `Unpin` : `Pin`}>
           {goal.pinned ? "Unpin" : "Pin"}
         </Btn>
-        <Btn onClick={onRemove} label={`Delete ${goal.title}`} danger>Delete</Btn>
+        <Btn onClick={onRemove} label={`Delete ${goal.title}`} danger>Del</Btn>
       </div>
     </article>
   );
@@ -524,7 +511,7 @@ function Btn({
       type="button"
       aria-label={label}
       onClick={onClick}
-      className={`inline-flex h-7 items-center rounded-lg border px-2.5 font-mono text-[0.68rem] font-medium uppercase tracking-wide transition-all ${
+      className={`inline-flex h-7 items-center border px-2.5 font-mono text-[0.68rem] font-medium uppercase tracking-wide transition-all ${
         danger
           ? "border-transparent text-muted hover:border-danger/25 hover:bg-danger-wash hover:text-danger"
           : "border-transparent text-muted hover:border-line hover:bg-surface-raised hover:text-ink"
@@ -566,24 +553,24 @@ function CalendarView({
   const totalCells = startOffset + daysInMonth;
 
   return (
-    <div className="rounded-xl border border-line bg-surface">
+    <div className="border border-line bg-surface">
       {/* Header */}
       <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-4">
         <h2 className="font-semibold tracking-[-0.04em]">{monthLabel}</h2>
         <div className="flex items-center gap-1.5">
           <button type="button" onClick={prevMonth} aria-label="Previous month"
-            className="grid h-7 w-7 place-items-center rounded-lg border border-line text-muted text-base transition-all hover:border-line-strong hover:text-ink">
+            className="grid h-7 w-7 place-items-center border border-line text-muted text-base transition-all hover:border-line-strong hover:text-ink">
             ‹
           </button>
           <button
             type="button"
             onClick={() => { setYear(today.getFullYear()); setMonth(today.getMonth()); }}
-            className="inline-flex h-7 items-center rounded-lg border border-line px-3 font-mono text-[0.72rem] text-muted transition-all hover:border-line-strong hover:text-ink"
+            className="inline-flex h-7 items-center border border-line px-3 font-mono text-[0.72rem] text-muted transition-all hover:border-line-strong hover:text-ink"
           >
             Today
           </button>
           <button type="button" onClick={nextMonth} aria-label="Next month"
-            className="grid h-7 w-7 place-items-center rounded-lg border border-line text-muted text-base transition-all hover:border-line-strong hover:text-ink">
+            className="grid h-7 w-7 place-items-center border border-line text-muted text-base transition-all hover:border-line-strong hover:text-ink">
             ›
           </button>
         </div>
@@ -623,7 +610,7 @@ function CalendarView({
                     type="button"
                     onClick={() => onEdit(g)}
                     title={g.title}
-                    className={`block w-full truncate rounded px-1.5 py-0.5 text-left font-mono text-[0.6rem] font-medium transition-opacity hover:opacity-75 ${
+                    className={`block w-full truncate px-1.5 py-0.5 text-left font-mono text-[0.6rem] font-medium transition-opacity hover:opacity-75 ${
                       g.status === "completed"
                         ? "bg-accent/15 text-accent"
                         : g.priority === "high"
@@ -660,28 +647,29 @@ function StatsRow({ goals }: { goals: Goal[] }) {
   const dueSoon = getDueSoon(goals).length;
   const overdue = getOverdue(goals).length;
 
+  void planned;
+
   const cards = [
-    { label: "Total goals", value: String(total), variant: "default" as const },
-    { label: "Completed", value: String(completed), variant: "accent" as const },
-    { label: "Due soon", value: String(dueSoon), variant: dueSoon > 0 ? "gold" as const : "default" as const },
-    { label: "Overdue", value: String(overdue), variant: overdue > 0 ? "danger" as const : "default" as const },
+    { label: "Total", value: String(total), sub: "goals added", variant: "default" as const },
+    { label: "Done", value: String(completed), sub: "completed", variant: "accent" as const },
+    { label: "Due soon", value: String(dueSoon), sub: "within 14 days", variant: dueSoon > 0 ? "gold" as const : "default" as const },
+    { label: "Overdue", value: String(overdue), sub: "past target date", variant: overdue > 0 ? "danger" as const : "default" as const },
   ];
 
-  void planned; // used in filter counts, not needed in stats
-
   return (
-    <div className="mb-8 grid grid-cols-4 gap-3 max-md:grid-cols-2 max-sm:grid-cols-2">
+    <div className="row">
       {cards.map((c) => (
         <div
           key={c.label}
-          className={`rounded-xl border p-5 ${
-            c.variant === "danger" ? "border-danger/25 bg-danger-wash/40"
-            : c.variant === "gold" ? "border-gold/25 bg-[color-mix(in_srgb,var(--gold)_8%,var(--surface))]"
-            : "border-line bg-surface"
-          }`}
+          className="cell col-span-6 sm:col-span-3 pad"
+          style={
+            c.variant === "danger" ? { background: "var(--danger-wash)" }
+            : c.variant === "gold" ? { background: "color-mix(in srgb, var(--gold) 8%, var(--surface))" }
+            : undefined
+          }
         >
-          <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted">{c.label}</p>
-          <p className={`mt-2 text-[2.2rem] font-semibold leading-none tracking-[-0.08em] ${
+          <p className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-muted">{c.label}</p>
+          <p className={`mt-2 text-[2rem] font-semibold leading-none tracking-[-0.08em] tabular-nums ${
             c.variant === "accent" ? "text-accent"
             : c.variant === "danger" ? "text-danger"
             : c.variant === "gold" ? "text-gold"
@@ -689,6 +677,7 @@ function StatsRow({ goals }: { goals: Goal[] }) {
           }`}>
             {c.value}
           </p>
+          <p className="mt-1 font-mono text-[0.65rem] text-muted">{c.sub}</p>
         </div>
       ))}
     </div>
@@ -872,33 +861,33 @@ export function BucketListApp() {
       </a>
 
       {/* ── Nav ─────────────────────────────────────────────────────────── */}
-      <header className="sticky top-0 z-10 border-b border-line" style={{ background: "color-mix(in srgb, var(--page) 90%, transparent)", backdropFilter: "blur(12px)" }}>
-        <div className="mx-auto flex min-h-16 max-w-[1360px] flex-wrap items-center justify-between gap-x-3 gap-y-2 px-6 py-2 max-sm:px-4">
-
+      <header
+        className="sticky top-0 z-10 border-b border-line"
+        style={{ background: "color-mix(in srgb, var(--page) 90%, transparent)", backdropFilter: "blur(12px)" }}
+      >
+        <div className="mx-auto flex min-h-[3.5rem] max-w-[var(--frame)] items-center justify-between gap-3 px-5 max-sm:px-4">
           <Brand />
 
           {/* View toggle */}
-          <nav aria-label="App views" className="flex items-center gap-0.5 rounded-lg border border-line bg-page p-1">
+          <nav aria-label="App views" className="flex items-center gap-0.5 border border-line p-0.5">
             <TabBtn active={appView === "list"} onClick={() => setAppView("list")}>List</TabBtn>
             <TabBtn active={appView === "calendar"} onClick={() => setAppView("calendar")}>Calendar</TabBtn>
           </nav>
 
           {/* Right side */}
           <div className="flex items-center gap-2">
-            {/* Online/offline */}
-            <span className="hidden items-center gap-1.5 font-mono text-[0.7rem] text-muted md:flex">
+            <span className="hidden items-center gap-2 font-mono text-[0.7rem] text-muted md:flex">
               <span className={`h-1.5 w-1.5 rounded-full ${isOffline ? "bg-gold" : "bg-accent"}`} aria-hidden="true" />
               {isOffline ? "Offline" : "On device"}
             </span>
 
-            {/* Data menu */}
             <details className="relative">
-              <summary className="inline-flex h-8 cursor-pointer list-none items-center gap-1.5 rounded-lg border border-line px-3 font-mono text-[0.72rem] text-muted transition-all hover:border-line-strong hover:text-ink [&::-webkit-details-marker]:hidden">
+              <summary className="inline-flex h-8 cursor-pointer list-none items-center gap-1.5 border border-line px-3 font-mono text-[0.72rem] text-muted transition-colors hover:border-line-strong hover:text-ink [&::-webkit-details-marker]:hidden">
                 Data
-                <span className="inline-block rotate-90 text-[0.6rem] opacity-50">›</span>
+                <span className="text-[0.6rem] opacity-50">›</span>
               </summary>
               <div
-                className="absolute right-0 top-[calc(100%+6px)] z-20 w-72 rounded-xl border border-line bg-surface-raised p-4"
+                className="absolute right-0 top-[calc(100%+6px)] z-20 w-72 border border-line bg-surface-raised p-4"
                 style={{ boxShadow: "var(--shadow-lg)" }}
               >
                 <p className="font-semibold text-ink">Your ideas stay here</p>
@@ -940,166 +929,157 @@ export function BucketListApp() {
             <button
               type="button"
               onClick={(e) => openDialog(e.currentTarget)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-accent px-4 font-mono text-[0.78rem] font-semibold text-white transition-all hover:bg-accent-hi active:scale-[0.97]"
+              className="inline-flex h-8 items-center gap-1.5 border border-accent bg-accent px-4 font-mono text-[0.76rem] font-semibold text-white transition-all hover:bg-accent-hi active:scale-[0.97]"
             >
-              + New goal
+              + New
             </button>
           </div>
         </div>
       </header>
 
+      {/* ── Frame grid ──────────────────────────────────────────────────── */}
       <main
         id="app-main"
-        className="mx-auto w-[min(1360px,calc(100%-4rem))] py-10 max-md:w-[calc(100%-2.5rem)] max-sm:w-[calc(100%-2rem)]"
+        className="frame"
         style={{ animation: "rise-in 0.4s var(--ease-spring) both" }}
       >
-        {/* Page header */}
-        <div className="mb-8 flex items-end justify-between gap-6 max-sm:flex-col max-sm:items-start max-sm:gap-3">
-          <div>
-            <p className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted">Your bucket list</p>
-            <h1 className="mt-1 text-[clamp(2.2rem,4vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.07em]">
-              {appView === "calendar"
-                ? "Calendar view"
-                : listFilter === "completed"
-                ? "Goals you've completed"
-                : listFilter === "planned"
-                ? "Goals still ahead"
-                : "All your goals"}
-            </h1>
-          </div>
-          <div className="flex items-center gap-2 font-mono text-[0.72rem] text-muted max-sm:hidden">
-            <span>{counts.all} total</span>
-            <span className="text-line">|</span>
-            <span className="text-accent">{counts.completed} done</span>
-            <span className="text-line">|</span>
-            <span>{counts.planned} planned</span>
-          </div>
-        </div>
-
-        {/* Notice */}
+        {/* Notice bar */}
         {notice && (
-          <div
-            role="status"
-            aria-live="polite"
-            className="mb-5 flex items-center gap-3 rounded-lg border border-accent/25 bg-accent-wash px-4 py-3 font-mono text-[0.82rem] text-accent"
-          >
-            <span className="flex-1">{notice}</span>
-            <button type="button" aria-label="Dismiss" onClick={() => setNotice("")} className="text-muted hover:text-ink">
-              <IconX />
-            </button>
+          <div className="row">
+            <div
+              role="status"
+              aria-live="polite"
+              className="cell col-span-12 flex items-center justify-between gap-3 px-5 py-2.5 font-mono text-[0.78rem] text-accent"
+              style={{ background: "var(--accent-wash)" }}
+            >
+              <span>{notice}</span>
+              <button type="button" aria-label="Dismiss" onClick={() => setNotice("")} className="text-muted hover:text-ink">
+                <IconX />
+              </button>
+            </div>
           </div>
         )}
 
         {/* Load error */}
         {loadError && (
-          <div role="alert" className="mb-5 flex items-start gap-3 rounded-lg border border-danger/25 bg-danger-wash px-4 py-3 text-[0.84rem] text-danger">
-            <div className="flex-1">
-              <strong className="font-semibold">Could not open saved ideas.</strong>
-              <p className="mt-0.5 text-[0.78rem]">{loadError}</p>
-            </div>
-            <button
-              type="button"
-              onClick={() => { setReady(false); void refresh().then(() => setReady(true)); }}
-              className="shrink-0 rounded-lg border border-danger/25 px-3 py-1.5 text-[0.76rem] font-medium hover:bg-danger/10"
+          <div className="row">
+            <div
+              role="alert"
+              className="cell col-span-12 flex items-start justify-between gap-3 px-5 py-3"
+              style={{ background: "var(--danger-wash)" }}
             >
-              Retry
-            </button>
+              <div>
+                <p className="font-semibold text-danger text-[0.86rem]">Could not open saved ideas.</p>
+                <p className="mt-0.5 font-mono text-[0.76rem] text-muted">{loadError}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => { setReady(false); void refresh().then(() => setReady(true)); }}
+                className="shrink-0 border border-danger/25 px-3 py-1.5 font-mono text-[0.76rem] text-danger transition-colors hover:bg-danger/10"
+              >
+                Retry
+              </button>
+            </div>
           </div>
         )}
 
-        {/* Dialogs */}
-        {dialogOpen && (
-          <GoalForm initial={editingGoal} onClose={closeDialog} onSave={handleSave} />
-        )}
-        {notesGoal && (
-          <ProgressNotesPanel
-            goal={notesGoal}
-            onClose={() => setNotesGoal(undefined)}
-            onUpdate={handleUpdate}
-          />
+        {/* ── Page title row ─────────────────────────────────────────────── */}
+        <div className="row">
+          <div className="cell col-span-12 sm:col-span-8 pad-lg">
+            <p className="kicker">Your bucket list</p>
+            <h1 className="display mt-3 text-[clamp(2rem,4vw,3.2rem)]">
+              {appView === "calendar"
+                ? "Calendar"
+                : listFilter === "completed"
+                ? "Completed"
+                : listFilter === "planned"
+                ? "Still ahead"
+                : "All goals"}
+            </h1>
+          </div>
+          <div className="cell col-span-12 sm:col-span-4 flex flex-col justify-end pad max-sm:hidden">
+            <div className="font-mono text-[0.72rem] text-muted space-y-1">
+              <p><span className="text-ink">{counts.all}</span> total</p>
+              <p><span className="text-accent">{counts.completed}</span> done</p>
+              <p><span className="text-ink-soft">{counts.planned}</span> planned</p>
+            </div>
+          </div>
+        </div>
+
+        {/* ── Stats row ──────────────────────────────────────────────────── */}
+        {appView === "list" && ready && !loadError && (
+          <StatsRow goals={goals} />
         )}
 
-        {/* Stats — only in list view */}
-        {appView === "list" && ready && !loadError && <StatsRow goals={goals} />}
-
-        {/* Calendar view */}
+        {/* ── Calendar view ──────────────────────────────────────────────── */}
         {appView === "calendar" && (
-          <CalendarView
-            goals={goals}
-            onEdit={(g) => openDialog(null, g)}
-          />
+          <div className="row">
+            <div className="cell col-span-12 pad">
+              <CalendarView goals={goals} onEdit={(g) => openDialog(null, g)} />
+            </div>
+          </div>
         )}
 
-        {/* List view */}
+        {/* ── List view ──────────────────────────────────────────────────── */}
         {appView === "list" && (
           <section aria-labelledby="goals-heading">
-            {/* Section header + toolbar */}
-            <div className="mb-4 flex items-center justify-between gap-4 border-b border-line pb-4">
-              <h2 id="goals-heading" className="text-[1.4rem] font-semibold tracking-[-0.05em]">
-                Goals
-              </h2>
-              <span className="font-mono text-[0.72rem] tabular-nums text-muted">
-                {visible.length} showing
-              </span>
-            </div>
 
-            <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-              <div className="flex flex-col gap-2">
-                {/* Status filter */}
-                <div role="group" aria-label="Filter by status" className="flex flex-wrap gap-1.5">
+            {/* Toolbar row */}
+            <div className="row">
+              {/* Filters */}
+              <div className="cell col-span-12 sm:col-span-7 pad flex flex-wrap items-center gap-3">
+                <div role="group" aria-label="Filter by status" className="flex flex-wrap gap-1">
                   {(["all", "planned", "completed"] as const).map(f => (
-                    <FilterChip
-                      key={f}
-                      active={listFilter === f}
-                      onClick={() => setListFilter(f)}
-                    >
+                    <FilterChip key={f} active={listFilter === f} onClick={() => setListFilter(f)}>
                       {f === "all" ? "All" : f === "planned" ? "Planned" : "Done"}
                       <span className="ml-1.5 font-mono tabular-nums text-muted">{counts[f]}</span>
                     </FilterChip>
                   ))}
                 </div>
-                {/* Category filter */}
-                <div
-                  role="group"
-                  aria-label="Filter by category"
-                  className="flex gap-1.5 overflow-x-auto pb-0.5 max-sm:flex-nowrap"
-                >
+                <div role="group" aria-label="Filter by category" className="flex gap-1 overflow-x-auto max-sm:flex-nowrap">
                   <FilterChip active={activeCategory === "All"} onClick={() => setActiveCategory("All")}>All</FilterChip>
                   {goalCategories.map(c => (
-                    <FilterChip
-                      key={c}
-                      active={activeCategory === c}
-                      onClick={() => setActiveCategory(c)}
-                    >
-                      {c}
-                    </FilterChip>
+                    <FilterChip key={c} active={activeCategory === c} onClick={() => setActiveCategory(c)}>{c}</FilterChip>
                   ))}
                 </div>
               </div>
 
               {/* Search */}
-              <div className="relative shrink-0 w-[min(100%,240px)] max-sm:w-full">
-                <span aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 font-mono text-[0.78rem] text-muted">
-                  /
+              <div className="cell col-span-12 sm:col-span-5 pad flex items-center">
+                <div className="relative w-full">
+                  <span aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 font-mono text-[0.78rem] text-muted">/</span>
+                  <input
+                    type="search"
+                    placeholder="Search goals..."
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    className="h-9 w-full border border-line bg-surface py-2 pl-7 pr-3 font-mono text-[0.8rem] text-ink placeholder:text-muted/50 transition-all focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent/20"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Goals heading row */}
+            <div className="row">
+              <div className="cell col-span-12 px-5 py-3 flex items-center justify-between">
+                <h2 id="goals-heading" className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted">
+                  Goals
+                </h2>
+                <span className="font-mono text-[0.7rem] tabular-nums text-muted">
+                  {visible.length} showing
                 </span>
-                <input
-                  type="search"
-                  placeholder="Search goals..."
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-line bg-surface py-2 pl-7 pr-3 font-mono text-[0.8rem] text-ink placeholder:text-muted/50 transition-all focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15"
-                />
-                <span className="sr-only">Search your goals</span>
               </div>
             </div>
 
             {/* Goal list */}
             {!ready ? (
-              <div role="status" aria-label="Loading" className="flex min-h-[200px] items-center justify-center font-mono text-[0.84rem] text-muted">
-                Loading...
+              <div className="row">
+                <div role="status" aria-label="Loading" className="cell col-span-12 flex min-h-[200px] items-center justify-center font-mono text-[0.84rem] text-muted pad">
+                  Loading...
+                </div>
               </div>
             ) : visible.length > 0 ? (
-              <div className="space-y-2">
+              <div>
                 {visible.map(g => (
                   <GoalCard
                     key={g.id}
@@ -1113,41 +1093,55 @@ export function BucketListApp() {
                 ))}
               </div>
             ) : (
-              /* Empty state */
-              <div className="flex min-h-[240px] flex-col items-start justify-center border-t border-line pt-10">
-                <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-xl border border-line-strong bg-surface">
-                  <span className="font-mono text-lg font-light text-muted">+</span>
+              <div className="row">
+                <div className="cell col-span-12 flex min-h-[280px] flex-col items-start justify-center pad-lg">
+                  <p className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-muted">Empty</p>
+                  <h3 className="mt-3 text-[1.2rem] font-semibold tracking-[-0.04em]">Nothing here yet.</h3>
+                  <p className="mt-2 max-w-[26rem] text-[0.86rem] text-ink-soft">
+                    {query || activeCategory !== "All" || listFilter !== "all"
+                      ? "No goals match your current filters."
+                      : "Add your first goal to start the list."}
+                  </p>
+                  {!query && activeCategory === "All" && listFilter === "all" && (
+                    <button
+                      type="button"
+                      onClick={(e) => openDialog(e.currentTarget)}
+                      className="mt-6 inline-flex h-9 items-center border border-line bg-surface px-4 font-mono text-[0.78rem] font-medium text-ink-soft transition-all hover:border-line-strong hover:text-ink"
+                    >
+                      + Add first goal
+                    </button>
+                  )}
                 </div>
-                <h3 className="text-[1.1rem] font-semibold tracking-[-0.03em]">Nothing here yet.</h3>
-                <p className="mt-1.5 max-w-[26rem] text-[0.86rem] text-muted">
-                  {query || activeCategory !== "All" || listFilter !== "all"
-                    ? "No goals match your current filters."
-                    : "Add your first goal to start the list."}
-                </p>
-                {!query && activeCategory === "All" && listFilter === "all" && (
-                  <button
-                    type="button"
-                    onClick={(e) => openDialog(e.currentTarget)}
-                    className="mt-6 inline-flex h-9 items-center rounded-lg border border-line bg-surface px-4 font-mono text-[0.78rem] font-medium text-ink-soft transition-all hover:border-line-strong hover:text-ink"
-                  >
-                    + Add first goal
-                  </button>
-                )}
               </div>
             )}
           </section>
         )}
+
+        {/* Footer row */}
+        <div className="row">
+          <div className="cell col-span-6 flex items-center px-5" style={{ minHeight: "3rem" }}>
+            <p className="font-mono text-[0.72rem] text-muted">Your ideas live on this device.</p>
+          </div>
+          <div className="cell col-span-6 flex items-center justify-end px-5" style={{ minHeight: "3rem" }}>
+            <Link href="/" prefetch={false} className="font-mono text-[0.72rem] text-muted transition-colors hover:text-ink">
+              Home
+            </Link>
+          </div>
+        </div>
+
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-line">
-        <div className="mx-auto flex h-14 max-w-[1360px] items-center justify-between gap-4 px-6 font-mono text-[0.72rem] text-muted max-sm:px-4">
-          <p>Your ideas live on this device.</p>
-          <Link href="/" prefetch={false} className="transition-colors hover:text-ink">
-            Back to home
-          </Link>
-        </div>
-      </footer>
+      {/* Dialogs */}
+      {dialogOpen && (
+        <GoalForm initial={editingGoal} onClose={closeDialog} onSave={handleSave} />
+      )}
+      {notesGoal && (
+        <ProgressNotesPanel
+          goal={notesGoal}
+          onClose={() => setNotesGoal(undefined)}
+          onUpdate={handleUpdate}
+        />
+      )}
     </div>
   );
 }
@@ -1157,9 +1151,9 @@ function TabBtn({ active, onClick, children }: { active: boolean; onClick: () =>
     <button
       type="button"
       onClick={onClick}
-      className={`h-7 rounded-md px-3.5 font-mono text-[0.72rem] font-medium transition-all ${
+      className={`h-7 px-3.5 font-mono text-[0.72rem] font-medium transition-all ${
         active
-          ? "bg-surface-raised text-ink shadow-sm"
+          ? "bg-surface-raised text-ink"
           : "text-muted hover:text-ink"
       }`}
     >
@@ -1176,10 +1170,10 @@ function FilterChip({
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`inline-flex h-7 shrink-0 items-center rounded-lg px-3 font-mono text-[0.72rem] transition-all ${
+      className={`inline-flex h-7 shrink-0 items-center px-3 font-mono text-[0.72rem] transition-all ${
         active
-          ? "border border-line bg-surface-raised text-ink"
-          : "text-muted hover:text-ink"
+          ? "border border-line-strong bg-surface-raised text-ink"
+          : "border border-transparent text-muted hover:text-ink"
       }`}
     >
       {children}

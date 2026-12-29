@@ -196,36 +196,17 @@ textarea:focus-visible {
 .row {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  position: relative;
-}
-
-/* Structural column dividers */
-.row::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    repeating-linear-gradient(
-      to right,
-      transparent,
-      transparent calc(100% / 12 - 1px),
-      var(--line) calc(100% / 12 - 1px),
-      var(--line) calc(100% / 12)
-    );
-  pointer-events: none;
-  z-index: 0;
 }
 
 .cell {
   min-width: 0;
   border-bottom: 1px solid var(--line);
-  position: relative;
-  z-index: 1;
+  border-right: 1px solid var(--line);
 }
 
-/* Right border on cells except last */
-.cell:not(:last-child) {
-  border-right: 1px solid var(--line);
+/* Last cell in each row: no right border (frame handles it) */
+.cell:last-child {
+  border-right: none;
 }
 
 .pad   { padding: 1.4rem 1.5rem; }
