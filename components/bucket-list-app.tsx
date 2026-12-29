@@ -1015,10 +1015,12 @@ export function BucketListApp() {
 
             <input ref={importRef} type="file" accept="application/json,.json" aria-label="Choose backup file" className="hidden" onChange={(e) => void importBackup(e.target.files?.[0])} />
 
-            <button type="button" onClick={(e) => openDialog(e.currentTarget)}
-              className="inline-flex h-8 items-center gap-1.5 border border-accent bg-accent px-4 font-mono text-[0.76rem] font-semibold text-white transition-all hover:bg-accent-hi active:scale-[0.97]">
+            <Link
+              href="/console/new"
+              className="inline-flex h-8 items-center gap-1.5 border border-accent bg-accent px-4 font-mono text-[0.76rem] font-semibold text-white transition-all hover:bg-accent-hi active:scale-[0.97]"
+            >
               + New
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -1151,9 +1153,9 @@ export function BucketListApp() {
                     {query || activeCategory !== "All" || listFilter !== "all" ? "No goals match the current filters." : "Add your first idea and start the list."}
                   </p>
                   {!query && activeCategory === "All" && listFilter === "all" && (
-                    <button type="button" onClick={(e) => openDialog(e.currentTarget)} className="mt-6 inline-flex h-9 items-center border border-line bg-surface px-4 font-mono text-[0.78rem] font-medium text-ink-soft transition-all hover:border-line-strong hover:text-ink">
+                    <Link href="/console/new" className="mt-6 inline-flex h-9 items-center border border-line bg-surface px-4 font-mono text-[0.78rem] font-medium text-ink-soft transition-all hover:border-line-strong hover:text-ink">
                       + Add first goal
-                    </button>
+                    </Link>
                   )}
                 </div>
               </div>
